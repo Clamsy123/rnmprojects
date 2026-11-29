@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>RNM Transport - App</title>
+<meta name="theme-color" content="#e60000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#eee;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f7f7f7;min-height:100vh;min-height:100dvh;position:relative;padding-bottom:80px;overflow-x:hidden}
+.top-fixed{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:999;background:#f7f7f7;box-shadow:0 4px 12px rgba(0,0,0,.12);padding-bottom:10px}
+.app-header{background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:relative;overflow:hidden}
+.app-header::after{content:'';position:absolute;top:0;right:0;width:38%;height:100%;background:#e60000;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px;z-index:2;display:flex;align-items:center;gap:4px}
+.header-icons{display:flex;gap:14px;align-items:center;z-index:2}
+.header-icons .bell{font-size:26px;cursor:pointer;background:rgba(255,255,255,.15);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.header-icons .profile{width:40px;height:40px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;background:rgba(255,255,255,.15)}
+.hero-text{padding:14px 16px 2px}
+.hero-text h1{font-size:32px;line-height:1.05;color:#111;letter-spacing:-0.5px}
+.blink-heading{animation:blinkOnOff 1.8s ease-in-out infinite}
+@keyframes blinkOnOff{0%,100%{opacity:1;transform:scale(1)}45%{opacity:1}50%{opacity:0.15;transform:scale(0.99)}55%{opacity:1}70%{opacity:1}75%{opacity:0.2}80%{opacity:1}}
+.hero-text p{font-size:15px;color:#444;margin-top:6px}
+.scroll-content{padding-top:172px}
+.cards-grid{padding:0}
+.big-card{margin:10px 16px 0;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;padding:20px 16px;min-height:155px;cursor:pointer}
+.big-card.red{background:#e60000;color:#fff}
+.big-card.black{background:#111;color:#fff}
+.big-card-text{flex:1;z-index:2}
+.big-card-text h2{font-size:26px;line-height:1;margin-bottom:8px}
+.big-card.black h2{color:#e60000}
+.big-card-text p{font-size:12px;opacity:.9;line-height:1.4}
+.big-card-btn{display:inline-block;margin-top:16px;background:#111;color:#fff;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800}
+.big-card.black .big-card-btn{background:#e60000;color:#fff}
+.big-card-img{width:52%;height:110px;object-fit:cover;z-index:1;margin-right:-8px;border-radius:10px}
+.section-title{padding:22px 16px 10px;font-size:24px;font-weight:900;color:#111}
+.info-box{background:#fff;border-radius:14px;padding:16px;margin:0 16px 12px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.info-box h4{font-size:16px;margin-bottom:6px}
+.info-box p{font-size:13px;color:#555;line-height:1.5}
+.quote-box{background:#fff;border-radius:14px;padding:18px;margin:0 16px 12px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.quote-box h3{text-align:center;margin-bottom:4px}
+.quote-box p{font-size:12px;color:#666;text-align:center;margin-bottom:10px}
+.quote-box label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+.quote-box input,.quote-box select,.quote-box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff}
+.quote-btn{background:#25D366;color:#fff;border:none;width:100%;padding:14px;border-radius:8px;font-weight:900;font-size:15px;cursor:pointer;margin-top:14px}
+.trip-type{display:flex;gap:10px}
+.trip-type label{flex:1;text-align:center;background:#fff;border:2px solid #ccc;border-radius:8px;padding:11px;font-size:13px;cursor:pointer}
+.trip-type input{display:none}
+.trip-type input:checked + span{font-weight:900;color:#e60000}
+.trip-type label:has(input:checked){border-color:#e60000;background:#ffecec}
+.review{background:#fff;border-radius:12px;padding:14px;margin:0 16px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.review b{font-size:14px}
+.review p{font-size:13px;color:#555;line-height:1.5;margin-top:4px}
+.footer{background:#111;color:#ccc;padding:22px 16px;margin:14px 16px 0;border-radius:14px}
+.footer-btn{width:100%;display:block;text-align:left;background:#e60000;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;margin-top:10px;cursor:pointer;text-decoration:none;font-size:14px}
+.footer-btn.wa{background:#25D366}
+.footer-btn.blue{background:#0b4aa0}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:1000}
+.bottom-nav a{text-decoration:none;color:#999;text-align:center;flex:1;font-size:12px;font-weight:600}
+.bottom-nav a span{font-size:24px;display:block;line-height:1.1}
+.bottom-nav a.active{color:#e60000}
+.cal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:2000}
+.cal-overlay.show{display:flex}
+.cal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav{border:none;background:#eee;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;font-weight:800;color:#888;margin-bottom:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{border:none;background:#f2f2f2;padding:11px 0;border-radius:10px;font-size:14px;cursor:pointer}
+.cal-day.today{background:#111;color:#fff;font-weight:900}
+.cal-close{width:100%;margin-top:14px;background:#111;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800}
+.time-preview{font-size:28px;font-weight:900;text-align:center;margin:10px 0}
+.time-row{display:flex;gap:8px;margin:14px 0}
+.time-col{flex:1;text-align:center}
+.time-scroll{max-height:160px;overflow-y:auto;border:1px solid #eee;border-radius:10px;padding:6px}
+.time-opt{padding:11px 0;border-radius:8px;font-size:16px;cursor:pointer;font-weight:600}
+.time-opt.sel{background:#e60000;color:#fff}
+.time-ampm{display:flex;gap:8px;margin-top:10px}
+.time-ampm button{flex:1;padding:12px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:900;cursor:pointer}
+.time-ampm button.sel{background:#e60000;color:#fff;border-color:#e60000}
+.rate-box{background:#fff7e6;border:2px solid #ffc107;border-radius:14px;padding:18px;text-align:center;margin:0 16px}
+.stars{display:flex;justify-content:center;gap:6px;font-size:42px;cursor:pointer;margin:10px 0}
+.star{color:#ddd}
+.star.active{color:#ffc107}
+.rate-box input,.rate-box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:10px;font-size:14px}
+.rate-btn{background:#e60000;color:#fff;border:none;width:100%;padding:14px;border-radius:8px;font-weight:900}
+.thankyou{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9999;text-align:center;color:#fff;padding:20px}
+.thankyou.show{display:flex}
+.thankyou h2{font-size:38px}
+.close-thanks{margin-top:20px;background:#e60000;color:#fff;border:none;padding:12px 26px;border-radius:8px;font-weight:800}
+.go-anywhere{background:#111;color:#fff;margin:18px 16px 0;border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}
+.go-anywhere b{font-size:16px;display:block}
+.go-anywhere span{font-size:12px;color:#ccc;line-height:1.4;display:block;margin-top:2px}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:3000}
+.popup.show{display:flex}
+.popup-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:20px 16px 28px}
+.popup-box h3{font-size:20px;margin-bottom:10px}
+.popup-box p{font-size:14px;color:#555;line-height:1.6}
+.popup-btn{width:100%;background:#e60000;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;display:block;text-align:center;font-size:14px}
+.popup-btn.wa{background:#25D366}
+.popup-btn.blue{background:#0b4aa0}
+.popup-btn.grey{background:#eee;color:#111}
+.notif{background:#f7f7f7;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.notif b{font-size:14px;display:block}
+.notif span{font-size:12px;color:#666;line-height:1.4;display:block}
+@media(min-width:600px){.phone{max-width:760px}.top-fixed{max-width:760px}.bottom-nav{max-width:760px}.hero-text h1{font-size:38px}.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0 4px}.big-card{margin:10px 8px 0;min-height:170px}.big-card-img{height:130px}}
+@media(min-width:1024px){body{background:#e5e5e5}.phone{max-width:1140px;box-shadow:0 0 30px rgba(0,0,0,.15)}.top-fixed{max-width:1140px}.bottom-nav{max-width:1140px}.hero-text{padding:18px 28px 4px}.hero-text h1{font-size:44px}.hero-text p{font-size:17px}.scroll-content{padding-top:190px}.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px}.big-card{margin:10px 6px 0;min-height:190px;padding:24px 20px}.big-card-text h2{font-size:30px}.big-card-text p{font-size:14px}.big-card-img{height:150px;width:55%}.section-title{padding:28px 28px 12px;font-size:28px}.info-box,.quote-box,.rate-box,.go-anywhere{margin-left:28px;margin-right:28px}.review{margin-left:28px;margin-right:28px}.footer{margin-left:28px;margin-right:28px}.main-two-col{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="top-fixed">
+<div class="app-header">
+<div class="logo"><span>🚌</span> RNM</div>
+<div class="header-icons"><span class="bell" onclick="openBell()">🔔</span><span class="profile" onclick="openProfile()">👤</span></div>
+</div>
+<div class="hero-text">
+<h1 class="blink-heading">Where are you going?</h1>
+<p>Book buses or hire trucks — anywhere in SA & cross-border</p>
+</div>
+</div>
+<div class="scroll-content">
+<div class="cards-grid">
+<div class="big-card red" onclick="goToQuote('Luxury Coach Bus')"><div class="big-card-text"><h2>Bus Booking</h2><p>Reserve your seat • Safe & Reliable</p><span class="big-card-btn">Book Now →</span></div><img class="big-card-img" src="https://i.ibb.co/60RgjBdB/b5e8adf6-8a0d-e993-8054-95259668334b.jpg" alt="RNM Bus"></div>
+<div class="big-card black" onclick="goToQuote('Truck Hire - Goods')"><div class="big-card-text"><h2>Truck Hire</h2><p>Transport goods • Nationwide & Cross-Border</p><span class="big-card-btn">Hire Now →</span></div><img class="big-card-img" src="https://i.ibb.co/PkTHyY5/a4b0bac8-0a77-f195-3bd0-b43e009e18d2.jpg" alt="RNM Truck"></div>
+<div class="big-card red" onclick="goToQuote('Local Taxi')"><div class="big-card-text"><h2>Taxi</h2><p>Local & long distance • Fast pickup</p><span class="big-card-btn">Book Now →</span></div><img class="big-card-img" src="https://i.ibb.co/prbhZRQM/069f582c-58cd-2449-e6e2-cb2950ad7b49.jpg" alt="RNM Taxi Avanza"></div>
+<div class="big-card black" onclick="goToQuote('7-Seater Hire')"><div class="big-card-text"><h2>7-Seater Hire</h2><p>Family, weddings, funerals, church</p><span class="big-card-btn">Hire Now →</span></div><img class="big-card-img" src="https://i.ibb.co/prbhZRQM/069f582c-58cd-2449-e6e2-cb2950ad7b49.jpg" alt="RNM Avanza 7-Seater"></div>
+<div class="big-card red" onclick="goToQuote('Bakkie Hire')"><div class="big-card-text"><h2>Bakkie Hire</h2><p>Small loads • Moving house • Deliveries</p><span class="big-card-btn">Hire Now →</span></div><img class="big-card-img" src="https://i.ibb.co/kVvxYcR0/82542250-7018-4b7f-dbdd-b708d320844e.jpg" alt="RNM Bakkie"></div>
+<div class="big-card black" onclick="goToQuote('Airport Shuttle')"><div class="big-card-text"><h2>Airport Shuttle</h2><p>OR Tambo & Polokwane • On time</p><span class="big-card-btn">Book Now →</span></div><img class="big-card-img" src="https://i.ibb.co/6RbGsFZ8/5798995e-bf49-b99e-dc71-977083a0e532.jpg" alt="RNM Quantum Airport Shuttle"></div>
+<div class="big-card red" onclick="goToQuote('Staff / School Bus')"><div class="big-card-text"><h2>Staff / School Bus</h2><p>Daily transport • Safe drivers</p><span class="big-card-btn">Book Now →</span></div><img class="big-card-img" src="https://i.ibb.co/60RgjBdB/b5e8adf6-8a0d-e993-8054-95259668334b.jpg" alt="RNM Staff School Bus"></div>
+<div class="big-card black" onclick="goToQuote('Business / Events Shuttle')"><div class="big-card-text"><h2>Business & Events</h2><p>Meetings, tours, conferences</p><span class="big-card-btn">Book Now →</span></div><img class="big-card-img" src="https://i.ibb.co/6RbGsFZ8/5798995e-bf49-b99e-dc71-977083a0e532.jpg" alt="RNM Quantum Business Events"></div>
+</div>
+<div class="go-anywhere"><div style="font-size:28px">🌍</div><div><b>Go ANYWHERE — No Fixed Routes</b><span>Small village, big city, or cross-border to Zimbabwe, Mozambique, Botswana, Lesotho — you type it, we drive it.</span></div></div>
+<div class="main-two-col"><div><div class="section-title">About RNM</div><div class="info-box"><h4>About Us</h4><p>RNM Transport & Logistics is a trusted South African transport company. We are a collection of transport — buses, taxis, trucks, 7-seaters, bakkies and shuttles. We move people and goods safely, comfortably and on time, anywhere — including cross-border.</p></div><div class="info-box"><h4>Our Mission</h4><p>To provide safe, reliable and comfortable transportation for every customer, with professional drivers, well-maintained vehicles and punctual service - every trip, every time.</p></div><div class="info-box"><h4>Our Vision</h4><p>To be the most trusted transport brand in South Africa - known for moving people and goods forward with safety, comfort and excellence.</p></div></div><div><div class="quote-box" id="quote"><h3>💬 Enquire on WhatsApp</h3><p>Fill in details and send to us. We will reply with full information.</p><label>Your Name</label><input type="text" id="qname" placeholder="e.g. Thabo M."><label>Phone Number</label><input type="tel" id="qphone" placeholder="e.g. 073 892 5112"><label>What Transport Do You Need? *</label><select id="qvehicle"><option>Trip Hire - Avanza (7-Seater)</option><option>Luxury Coach Bus</option><option>Staff / School Bus</option><option>Local Taxi</option><option>Long Distance Taxi</option><option>Truck Hire - Goods</option><option>Bakkie Hire</option><option>7-Seater Hire</option><option>Airport Shuttle</option><option>Business / Events Shuttle</option></select><label>Pickup Location</label><input type="text" id="qfrom" placeholder="Where should we pick you up? e.g. Giyani, or Beitbridge Border"><label>Destination</label><input type="text" id="qto" placeholder="Where are you going to? Type ANYWHERE - even cross-border"><label>Trip Date</label><input type="text" id="qdate" placeholder="📅 Tap to pick a date" readonly onclick="openCalendar()"><label>Pickup Time</label><input type="text" id="qtime" placeholder="🕐 Tap to pick a time" readonly onclick="openTimePicker()"><label>Number of Passengers / Load</label><select id="qpass"><option>1 Passenger</option><option>2 Passengers</option><option>3 Passengers</option><option>4 Passengers</option><option>5 Passengers</option><option>6 Passengers</option><option>7+ Passengers</option><option>Full Vehicle / Full Load</option></select><label>Trip Type</label><div class="trip-type"><label><input type="radio" name="trip" value="One Way" checked><span>➡️ One Way</span></label><label><input type="radio" name="trip" value="Return"><span>↔️ Return</span></label></div><label>Extra Details (optional)</label><textarea id="qnote" rows="2" placeholder="e.g. Cross-border delivery, moving furniture..."></textarea><button class="quote-btn" onclick="submitQuote()">💬 SEND TO WHATSAPP →</button><p id="quote-success" style="display:none;color:#e60000;font-weight:800;text-align:center;margin-top:12px">✅ Opening WhatsApp...</p></div></div></div>
+<div class="section-title">⭐ Reviews</div><div class="rate-box" id="ratings"><h3>⭐ Rate Our Service ⭐</h3><p style="font-size:13px;color:#666">How was your trip with us?</p><div class="stars" id="stars"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span></div><p id="rate-text" style="font-size:13px;font-weight:700;color:#e60000">Tap a star to rate</p><input type="text" id="rname" placeholder="Your Name"><textarea id="rmsg" rows="3" placeholder="Tell us about your trip..."></textarea><button class="rate-btn" onclick="submitRating()">SUBMIT RATING ⭐</button></div><br><div id="reviews-list"><div class="review"><b>Thabo M. ⭐⭐⭐⭐⭐</b><p>Very reliable! Driver was on time and the car was clean. Best trip hire in Limpopo.</p></div><div class="review"><b>Naledi K. ⭐⭐⭐⭐⭐</b><p>Safe and comfortable ride to the airport. Will definitely use RNM again!</p></div><div class="review"><b>Khutso R. ⭐⭐⭐⭐⭐</b><p>Booked for a family event in Polokwane. Punctual, friendly driver. Highly recommended!</p></div><div class="review"><b>Mpho D. ⭐⭐⭐⭐⭐</b><p>Long distance trip from Tzaneen to Johannesburg was so smooth. 10/10!</p></div><div class="review"><b>Lerato S. ⭐⭐⭐⭐⭐</b><p>Used RNM for my wedding transport. They arrived early and made our day stress-free.</p></div></div>
+<div class="footer" id="contact">
+<div style="font-size:26px;font-weight:900;color:#fff">RNM<span style="color:#e60000">.</span></div>
+<p style="font-size:12px;letter-spacing:2px;color:#999">TRANSPORT & LOGISTICS</p>
+<p style="font-size:13px;line-height:1.6;margin-top:10px">Buses, taxis, trucks, 7-seaters, bakkies & shuttles — one company for all your transport. You choose, we drive! Anywhere in SA & cross-border.</p>
+<button class="footer-btn" onclick="openCallChooser()">📞 Tap to Call - Choose Number ▼</button>
+<p style="font-size:12px;margin-top:8px;color:#fff">📞 073 892 5112 • 📞 076 676 1866</p>
+<a class="footer-btn wa" href="https://wa.me/27738925112?text=Hello%20RNM%2C%20I%20would%20like%20to%20enquire%20about%20transport." target="_blank">💬 Tap for WhatsApp</a>
+<a class="footer-btn blue" href="mailto:Mechackrambau@gmail.com?subject=Transport%20Enquiry">✉️ Tap to Email - Mechackrambau@gmail.com</a>
+<p style="font-size:12px;margin-top:14px;text-align:center">Mon - Sat: 06:00 - 22:00 • Sun: 07:00 - 20:00 • Emergency 24/7<br>© 2026 RNM Transport & Logistics</p>
+</div>
+</div>
+<div class="bottom-nav"><a href="#" class="active" onclick="setNav(this);window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#quote" onclick="setNav(this)"><span>📅</span>Bookings</a><a href="#quote" onclick="setNav(this)"><span>🚌</span>Fleet</a><a href="#contact" onclick="setNav(this)"><span>👤</span>Profile</a></div>
+</div>
+
+<!-- CALL CHOOSER POPUP - 2 NUMBERS -->
+<div class="popup" id="callPopup" onclick="if(event.target===this) closePopups()"><div class="popup-box"><h3>📞 Choose Number to Call</h3><p>Tap which number you want to call:</p><a class="popup-btn" href="tel:+27738925112">📞 Call 073 892 5112</a><a class="popup-btn" style="background:#111" href="tel:+27766761866">📞 Call 076 676 1866</a><button class="popup-btn grey" onclick="closePopups()">Cancel</button></div></div>
+
+<div class="popup" id="bellPopup" onclick="if(event.target===this) closePopups()"><div class="popup-box"><h3>🔔 Notifications</h3><div class="notif"><span style="font-size:22px">🚌</span><div><b>Welcome to RNM Transport!</b><span>Book buses, taxis, trucks & 7-seaters anywhere in SA & cross-border.</span></div></div><div class="notif"><span style="font-size:22px">💬</span><div><b>Fast reply on WhatsApp</b><span>Send your trip details and we reply with full information.</span></div></div><div class="notif"><span style="font-size:22px">🌍</span><div><b>Now going cross-border</b><span>Zimbabwe, Mozambique, Botswana, Lesotho — you type it, we drive it.</span></div></div><button class="popup-btn" onclick="closePopups();document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Book Now →</button><button class="popup-btn grey" onclick="closePopups()">Close</button></div></div>
+<div class="popup" id="profilePopup" onclick="if(event.target===this) closePopups()"><div class="popup-box"><h3>👤 RNM Profile</h3><p><b>RNM Transport & Logistics</b><br>South Africa • Moving You Forward<br><br>📞 073 892 5112<br>📞 076 676 1866<br>✉️ Mechackrambau@gmail.com<br>🕐 Mon - Sat: 06:00 - 22:00<br>🕐 Sun: 07:00 - 20:00<br>🚨 Emergency Trips: 24/7</p><button class="popup-btn" onclick="closePopups();openCallChooser()">📞 Call Now - Choose Number</button><a class="popup-btn wa" href="https://wa.me/27738925112?text=Hello%20RNM" target="_blank">💬 WhatsApp Us</a><a class="popup-btn blue" href="mailto:Mechackrambau@gmail.com?subject=Transport%20Enquiry">✉️ Email Us</a><button class="popup-btn grey" onclick="closePopups()">Close</button></div></div>
+<div class="cal-overlay" id="calOverlay" onclick="if(event.target===this) closeCalendar()"><div class="cal-box"><div class="cal-head"><button class="cal-nav" onclick="changeMonth(-1)">‹</button><b id="calTitle">November 2026</b><button class="cal-nav" onclick="changeMonth(1)">›</button></div><div class="cal-days"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="cal-grid" id="calGrid"></div><button class="cal-close" onclick="closeCalendar()">CLOSE ✕</button></div></div>
+<div class="cal-overlay" id="timeOverlay" onclick="if(event.target===this) closeTimePicker()"><div class="cal-box"><div class="cal-head"><b>🕐 Pick Pickup Time</b><button class="cal-nav" onclick="closeTimePicker()">✕</button></div><div class="time-preview" id="timePreview">08:00 AM</div><div class="time-row"><div class="time-col"><b>HOUR</b><div class="time-scroll" id="hourList"></div></div><div class="time-col"><b>MINUTE</b><div class="time-scroll" id="minList"></div></div></div><div class="time-ampm"><button id="btnAM" class="sel" onclick="setAmPm('AM')">AM ☀️</button><button id="btnPM" onclick="setAmPm('PM')">PM 🌙</button></div><button class="cal-close" style="background:#e60000" onclick="confirmTime()">CONFIRM TIME ✓</button></div></div>
+<div class="thankyou" id="thankyou"><h2>THANK YOU! 🎉</h2><div style="font-size:50px">⭐⭐⭐⭐⭐</div><p>Thanks for rating us!</p><button class="close-thanks" onclick="closeThanks()">SEE MY REVIEW ↓</button></div>
+<script>
+function openBell(){ document.getElementById('bellPopup').classList.add('show'); }
+function openProfile(){ document.getElementById('profilePopup').classList.add('show'); }
+function closePopups(){ document.getElementById('bellPopup').classList.remove('show'); document.getElementById('profilePopup').classList.remove('show'); document.getElementById('callPopup').classList.remove('show'); }
+function openCallChooser(){ document.getElementById('callPopup').classList.add('show'); }
+function setNav(el){ document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); }
+function goToQuote(v){ document.getElementById('qvehicle').value=v; document.getElementById('quote').scrollIntoView({behavior:'smooth'}); }
+function callNow(){ openCallChooser(); }
+function whatsappNow(){ window.location.href='https://wa.me/27738925112?text='+encodeURIComponent('Hello RNM 👋, I would like to enquire about transport.'); }
+function emailNow(){ window.location.href='mailto:Mechackrambau@gmail.com?subject=Transport Enquiry'; }
+let calDate=new Date();
+function openCalendar(){ document.getElementById('calOverlay').classList.add('show'); renderCalendar(); }
+function closeCalendar(){ document.getElementById('calOverlay').classList.remove('show'); }
+function changeMonth(n){ calDate.setMonth(calDate.getMonth()+n); renderCalendar(); }
+function renderCalendar(){ let y=calDate.getFullYear(),m=calDate.getMonth(); let months=['January','February','March','April','May','June','July','August','September','October','November','December']; document.getElementById('calTitle').innerText=months[m]+' '+y; let firstDay=new Date(y,m,1).getDay(); let days=new Date(y,m+1,0).getDate(); let grid=document.getElementById('calGrid'); grid.innerHTML=''; for(let i=0;i<firstDay;i++){ let e=document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e);} let today=new Date(); for(let d=1;d<=days;d++){ let btn=document.createElement('button'); btn.className='cal-day'; btn.innerText=d; if(d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear()) btn.classList.add('today'); btn.onclick=()=>{ document.getElementById('qdate').value=d+' '+months[m]+' '+y; closeCalendar(); }; grid.appendChild(btn);} }
+let selHour=8,selMin=0,selAmPm='AM';
+function openTimePicker(){ document.getElementById('timeOverlay').classList.add('show'); buildTimeLists(); updateTimePreview(); }
+function closeTimePicker(){ document.getElementById('timeOverlay').classList.remove('show'); }
+function buildTimeLists(){ let hList=document.getElementById('hourList'); hList.innerHTML=''; for(let h=1;h<=12;h++){ let d=document.createElement('div'); d.className='time-opt'+(h===selHour?' sel':''); d.innerText=String(h).padStart(2,'0'); d.onclick=()=>{selHour=h;buildTimeLists();updateTimePreview();}; hList.appendChild(d);} let mList=document.getElementById('minList'); mList.innerHTML=''; ['00','15','30','45'].forEach(m=>{ let d=document.createElement('div'); d.className='time-opt'+(parseInt(m)===selMin?' sel':''); d.innerText=m; d.onclick=()=>{selMin=parseInt(m);buildTimeLists();updateTimePreview();}; mList.appendChild(d);}); }
+function setAmPm(v){ selAmPm=v; document.getElementById('btnAM').classList.toggle('sel',v==='AM'); document.getElementById('btnPM').classList.toggle('sel',v==='PM'); updateTimePreview(); }
+function updateTimePreview(){ document.getElementById('timePreview').innerText=String(selHour).padStart(2,'0')+':'+String(selMin).padStart(2,'0')+' '+selAmPm; }
+function confirmTime(){ document.getElementById('qtime').value=String(selHour).padStart(2,'0')+':'+String(selMin).padStart(2,'0')+' '+selAmPm; closeTimePicker(); }
+let selected=0,pendingReview=null;
+document.querySelectorAll('.star').forEach(s=>{ s.addEventListener('click',()=>{ selected=parseInt(s.dataset.v); document.querySelectorAll('.star').forEach(x=>{ x.classList.toggle('active',parseInt(x.dataset.v)<=selected); }); document.getElementById('rate-text').innerText=selected+' Stars - Thank you!'; }); });
+function submitQuote(){ let name=document.getElementById('qname').value.trim(); let phone=document.getElementById('qphone').value.trim(); let vehicle=document.getElementById('qvehicle').value; let from=document.getElementById('qfrom').value.trim(); let to=document.getElementById('qto').value.trim(); let date=document.getElementById('qdate').value.trim(); let time=document.getElementById('qtime').value.trim(); let pass=document.getElementById('qpass').value; let trip=document.querySelector('input[name="trip"]:checked').value; let note=document.getElementById('qnote').value.trim(); if(!from||!to||!name){ alert('Please fill in your Name, Pickup and Destination 🙏'); return; } document.getElementById('quote-success').style.display='block'; let msg='Hello RNM 👋, I would like to enquire:\n\n👤 Name: '+name+'\n📞 Phone: '+(phone||'Not provided')+'\n🚐 Transport Needed: '+vehicle+'\n📍 Pickup: '+from+'\n🎯 Destination: '+to+'\n📅 Date: '+(date||'Not selected')+'\n🕐 Time: '+(time||'Not selected')+'\n👥 Passengers / Load: '+pass+'\n↔️ Trip Type: '+trip+'\n📝 Notes: '+(note||'None'); window.location.href='https://wa.me/27738925112?text='+encodeURIComponent(msg); }
+function submitRating(){ if(selected===0){ alert('Please tap a star first ⭐'); return; } let name=document.getElementById('rname').value.trim()||'Anonymous'; let msg=document.getElementById('rmsg').value.trim()||'Great service!'; pendingReview={name:name,stars:selected,msg:msg}; document.getElementById('thankyou').classList.add('show'); }
+function closeThanks(){ document.getElementById('thankyou').classList.remove('show'); if(pendingReview){ let div=document.createElement('div'); div.className='review'; div.innerHTML='<b>'+pendingReview.name+' '+'★'.repeat(pendingReview.stars)+'</b><p>'+pendingReview.msg+'</p>'; document.getElementById('reviews-list').prepend(div); pendingReview=null; } document.getElementById('rname').value=''; document.getElementById('rmsg').value=''; selected=0; document.querySelectorAll('.star').forEach(x=>x.classList.remove('active')); }
+</script>
+</body>
+</html>
